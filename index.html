@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMANDAM | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0d0f14;
+      --bg-card: rgba(22, 25, 34, 0.75);
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+      --accent-pink: #e11d98;
+      --accent-purple: #8b5cf6;
+      --accent-gradient: linear-gradient(135deg, #e11d98 0%, #8b5cf6 100%);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --glow-shadow: 0 0 35px rgba(139, 92, 246, 0.35);
+    }
+
+    body.cyan-theme {
+      --accent-pink: #06b6d4;
+      --accent-purple: #3b82f6;
+      --accent-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      --glow-shadow: 0 0 35px rgba(6, 182, 212, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.4rem 3rem;
+      transition: all 0.35s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(13, 15, 20, 0.85);
+      backdrop-filter: blur(14px);
+      padding: 1rem 3rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .theme-toggle {
+      color: var(--text-primary);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform 0.4s ease, color 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(90deg);
+      color: var(--accent-pink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+    }
+
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO & FLOWING WAVE */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 10%;
+      overflow: hidden;
+    }
+
+    .wave-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wave-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .wave-strand {
+      animation: waveFloat 7s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes waveFloat {
+      0% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-14px) scaleY(1.03); }
+      100% { transform: translateY(10px) scaleY(0.98); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      max-width: 1100px;
+    }
+
+    .profile-wrapper {
+      position: relative;
+      width: 155px;
+      height: 155px;
+      flex-shrink: 0;
+      animation: floatAvatar 5s ease-in-out infinite;
+    }
+
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .profile-glow {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      opacity: 0.65;
+      filter: blur(14px);
+      z-index: -1;
+      transition: opacity 0.4s ease;
+    }
+
+    .profile-wrapper:hover .profile-glow {
+      opacity: 1;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.1);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background-color: #d1d5db;
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+
+    .profile-wrapper:hover .profile-img {
+      filter: grayscale(0%);
+      transform: scale(1.03);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .social-icons a {
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: var(--accent-pink);
+      transform: translateY(-3px);
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, #ffffff 60%, #d8b4fe 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: #e5e7eb;
+      font-weight: 400;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: var(--glow-shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-purple);
+      background: rgba(139, 92, 246, 0.12);
+    }
+
+    /* SECTIONS & CARDS */
+    .section {
+      padding: 6rem 10%;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 50%;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--accent-gradient);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(139, 92, 246, 0.45);
+      box-shadow: var(--glow-shadow);
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--accent-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-tags span {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e5e7eb;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      border-left: 2px solid rgba(139, 92, 246, 0.35);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.55rem;
+      top: 0.35rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      box-shadow: 0 0 12px var(--accent-pink);
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-pink);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-content h4 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #c4b5fd;
+      margin-bottom: 0.75rem;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .project-banner {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      color: rgba(255, 255, 255, 0.9);
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .project-banner {
+      transform: scale(1.05);
+    }
+
+    .gradient-1 { background: linear-gradient(135deg, #be185d, #6d28d9); }
+    .gradient-2 { background: linear-gradient(135deg, #7e22ce, #1d4ed8); }
+    .gradient-3 { background: linear-gradient(135deg, #db2777, #4f46e5); }
+
+    .project-body {
+      padding: 1.8rem;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .contact-box h2 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-box p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(13, 15, 20, 0.8);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent-pink);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2.5rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 6rem 6% 4rem; text-align: center; }
+      .hero-content { flex-direction: column; }
+      .social-icons, .hero-cta { justify-content: center; }
+      .form-group { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="theme-toggle" id="theme-toggle" title="Toggle Accent Glow">
+        <i class='bx bx-sun'></i>
+      </a>
+      <nav class="nav-links">
+        <a href="#expertise">Expertise</a>
+        <a href="#history">History</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="wave-container">
+      <svg class="wave-svg" viewBox="0 0 1440 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="waveGrad1" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e11d98" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.4" />
+          </linearGradient>
+          <linearGradient id="waveGrad2" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#d946ef" stop-opacity="0.7" />
+            <stop offset="60%" stop-color="#6366f1" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.1" />
+          </linearGradient>
+        </defs>
+        <g id="wave-lines-group"></g>
+      </svg>
+    </div>
+
+    <div class="hero-content reveal">
+      <div class="profile-wrapper">
+        <div class="profile-glow"></div>
+        <img 
+         src="Aa.jpg"
+          alt="AARON C. OMANDAM" 
+          class="profile-img" 
+        />
+      </div>
+
+      <div class="hero-info">
+        <div class="social-icons">
+          <a href="https://github.com" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+          <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
+          <a href="#contact" aria-label="Email"><i class='bx bxs-envelope'></i></a>
+        </div>
+        <h1 class="hero-title">AARON C. OMANDAM</h1>
+        <p class="hero-subtitle">Software Developer &amp; IoT Systems Builder</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="expertise">
+    <div class="container">
+      <h2 class="section-title reveal">Expertise</h2>
+      <div class="expertise-grid">
+        <div class="card reveal">
+          <div class="card-icon"><i class='bx bx-code-alt'></i></div>
+          <h3>Full-Stack &amp; Desktop Dev</h3>
+          <p>Building responsive web applications with HTML, CSS, and JavaScript alongside robust VB.NET &amp; MySQL database management systems.</p>
+          <div class="tech-tags">
+            <span>HTML5 / CSS3</span>
+            <span>JavaScript</span>
+            <span>VB.NET</span>
+            <span>MySQL</span>
+            <span>Python</span>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon"><i class='bx bx-microchip'></i></div>
+          <h3>IoT &amp; Embedded Systems</h3>
+          <p>Designing solar-powered automated monitoring systems using ESP32 microcontrollers, environmental sensors, and live telemetry dashboards.</p>
+          <div class="tech-tags">
+            <span>ESP32</span>
+            <span>IoT Sensors</span>
+            <span>Modbus</span>
+            <span>Solar Power</span>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon"><i class='bx bx-layer'></i></div>
+          <h3>CAD &amp; System Architecture</h3>
+          <p>Drafting 2D/3D architectural schematics, wiring diagrams, and algorithmic system flowcharts backed by statistical data analysis.</p>
+          <div class="tech-tags">
+            <span>AutoCAD</span>
+            <span>Python ezdxf</span>
+            <span>Statistics</span>
+            <span>UI/UX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="container">
+      <h2 class="section-title reveal">History</h2>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2026 - Present</div>
+          <div class="timeline-content card">
+            <h3>Lead Researcher &amp; Developer — Smart Greenhouse IoT</h3>
+            <h4>Zamboanga Peninsula Polytechnic State University (ZPPSU)</h4>
+            <p>Architecting a Solar-Powered IoT-Based Smart Greenhouse Monitoring System featuring ESP32 automation, live webcam plant monitoring, and 2D/3D AutoCAD schematics.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2025 - 2026</div>
+          <div class="timeline-content card">
+            <h3>BS Computer Programming for Technology &amp; Statistics</h3>
+            <h4>ZPPSU — Timuay Tubod M. Mandi-Siay Campus</h4>
+            <p>Developed full CRUD desktop applications (attendance systems, borrower managers, grade calculators) and earned a TESDA National Certificate.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2025</div>
+          <div class="timeline-content card">
+            <h3>Web &amp; Python Creative Developer</h3>
+            <h4>Independent Projects</h4>
+            <p>Deployed responsive web layouts via Netlify and engineered Python scripts with Pygame and ezdxf for automated technical drawings and visual animations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title reveal">Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card card reveal">
+          <div class="project-banner gradient-1">
+            <i class='bx bx-leaf'></i>
+          </div>
+          <div class="project-body">
+            <h3>Solar-Powered IoT Smart Greenhouse</h3>
+            <p>Off-grid automated micro-climate controller tracking moisture, temperature, humidity, and light via ESP32 with a real-time web interface.</p>
+            <div class="tech-tags">
+              <span>ESP32</span>
+              <span>IoT</span>
+              <span>Web Dashboard</span>
+              <span>AutoCAD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card card reveal">
+          <div class="project-banner gradient-2">
+            <i class='bx bxs-data'></i>
+          </div>
+          <div class="project-body">
+            <h3>Enterprise Record &amp; Attendance Suite</h3>
+            <p>Windows Forms desktop software integrated with MySQL for managing student records, image storage, library borrowing, and automated grading.</p>
+            <div class="tech-tags">
+              <span>VB.NET</span>
+              <span>MySQL</span>
+              <span>CRUD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card card reveal">
+          <div class="project-banner gradient-3">
+            <i class='bx bx-shape-polygon'></i>
+          </div>
+          <div class="project-body">
+            <h3>Python CAD &amp; Probability Generator</h3>
+            <p>Algorithmic tools built in Python to automate DXF architectural wiring schematics and compute real-world statistical combinations.</p>
+            <div class="tech-tags">
+              <span>Python</span>
+              <span>ezdxf</span>
+              <span>Pygame</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-box card reveal">
+        <h2>Let's Build Something Together</h2>
+        <p>Have a project in mind or want to collaborate on software, web, or IoT development? Send a message below.</p>
+        <form class="contact-form" id="contact-form">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+          </div>
+          <textarea rows="4" placeholder="Your Message..." required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message <i class='bx bx-send'></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Ezekiel Tamayo. Crafted with precision &amp; code.</p>
+  </footer>
+
+  <script>
+    const waveGroup = document.getElementById('wave-lines-group');
+    const totalLines = 38;
+
+    for (let i = 0; i < totalLines; i++) {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const offset = i * 4.5;
+      const opacity = (0.15 + (i / totalLines) * 0.75).toFixed(2);
+      const d = `M -100 ${560 - offset * 0.6} 
+                 C ${280 + offset * 2} ${320 + offset * 1.8}, 
+                   ${680 - offset * 1.5} ${520 - offset * 2.2}, 
+                   ${920 + offset} ${220 - offset * 0.8} 
+                 S ${1280} ${40 + offset * 1.5}, 
+                   1560 ${180 + offset * 1.2}`;
+
+      path.setAttribute('d', d);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', i % 2 === 0 ? 'url(#waveGrad1)' : 'url(#waveGrad2)');
+      path.setAttribute('stroke-width', '1.3');
+      path.setAttribute('stroke-opacity', opacity);
+      path.classList.add('wave-strand');
+      path.style.animationDelay = `${i * 0.08}s`;
+      waveGroup.appendChild(path);
+    }
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      revealElements.forEach(el => {
+        if (el.getBoundingClientRect().top < windowHeight - 80) {
+          el.classList.add('active');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.body.classList.toggle('cyan-theme');
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.innerHTML = "Message Sent! <i class='bx bx-check'></i>";
+      btn.style.background = "#10b981";
+      e.target.reset();
+      setTimeout(() => {
+        btn.innerHTML = "Send Message <i class='bx bx-send'></i>";
+        btn.style.background = "";
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
